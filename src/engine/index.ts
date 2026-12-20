@@ -3,7 +3,7 @@
 //   leave() → cleanup()    before the route swaps
 //   enter()                after the new page is in the DOM: init → enter animation → intro
 // No loader and no shared GL layer on this site: the age gate owns the first moment, and the
-// fogged-glass hero runs its own canvas on the same GSAP ticker.
+// smoke hero runs its own canvas on the same GSAP ticker.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScroll, resetScroll, startScroll, stopScroll } from './scroll';

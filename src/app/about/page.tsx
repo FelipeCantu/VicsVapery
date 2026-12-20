@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { WipeSequence } from '@/components/about/WipeSequence';
+import { DoorstepArt, IdCheckArt, PlainBoxArt } from '@/components/about/StepArt';
 import { credits } from '@/data/credits';
 import { shipping } from '@/data/shipping';
 import { getBrands, getProducts } from '@/lib/products';
@@ -25,14 +26,17 @@ export default async function About() {
   const steps = [
     {
       title: 'Checked before you pay',
+      art: <IdCheckArt />,
       body: <>At checkout an age verification service matches your name, date of birth and address against identity records. If it cannot confirm you are {age} or older, it asks for a photo of your ID. Unverified orders are cancelled and never charged.</>,
     },
     {
       title: 'Packed plain',
+      art: <PlainBoxArt />,
       body: <>Your order ships in a plain outer box with no product branding on the outside, labeled only as federal law requires for tobacco products.</>,
     },
     {
       title: 'Signed for at the door',
+      art: <DoorstepArt />,
       body: <>The carrier hands the box only to an adult {age} or older who shows a valid ID and signs. Nothing is left on a porch or in a mailbox.</>,
     },
   ];
@@ -54,8 +58,9 @@ export default async function About() {
           </div>
         </div>
         <figure className="ab-hero__pane">
-          <Image src="/photos/night-condensation.webp" alt="Condensation beading on a window at night, a street light glowing through it" width={1200} height={1600} sizes="(max-width: 899px) 100vw, 40vw" priority />
+          <Image className="ab-hero__bg" src="/photos/smoke-plume.webp" alt="" width={1000} height={1260} sizes="(max-width: 899px) 100vw, 40vw" priority />
           <span className="ab-hero__smoke" aria-hidden="true"><span className="ab-hero__plume" /></span>
+          <Image className="ab-hero__product" src="/photos/lineup-bc.webp" alt="Three Elf Bar BC5000 disposables standing in warm-lit vapor" width={700} height={728} sizes="(max-width: 899px) 60vw, 24vw" />
         </figure>
       </section>
 
@@ -85,7 +90,7 @@ export default async function About() {
           <h2 id="how-title" className="h2" data-split="lines">From checkout to your door</h2>
           <p className="ab-how__lede" data-reveal>Three steps between your bag and your door. Scroll, and each one pushes a little more of the smoke aside.</p>
         </div>
-        <WipeSequence steps={steps} src="/photos/night-window.webp" alt="City lights at night seen through a rain-speckled window" />
+        <WipeSequence steps={steps} />
         <Link href="/shipping" className="arrow-link"><span className="roll" data-text="Full shipping and age verification policy">Full shipping and age verification policy</span><span className="arrow" aria-hidden="true">→</span></Link>
       </section>
 
@@ -112,11 +117,11 @@ export default async function About() {
 
       <section className="colophon ab-colophon" id="colophon" aria-labelledby="colophon-title">
         <h2 id="colophon-title" className="ab-colophon__h">Colophon</h2>
-        <p>Set in Archivo by Omnibus-Type. Product photos come from the shop’s own library. Atmosphere photos are free-license, used with thanks:</p>
+        <p>Set in Archivo by Omnibus-Type. Product photos come from the shop’s own library. Smoke photos are free-license from Wikimedia Commons, cropped and graded warm, used with thanks:</p>
         <ul>
           {credits.map((c) => (
             <li key={c.file}>
-              {c.subject}, by {c.author}. <a className="link" href={c.source} rel="noopener noreferrer" target="_blank">Source</a>, <a className="link" href={c.licenseUrl} rel="noopener noreferrer license" target="_blank">{c.license}</a>.
+              <a className="link" href={c.source} rel="noopener noreferrer" target="_blank">{c.subject}</a>, by {c.author}, <a className="link" href={c.licenseUrl} rel="noopener noreferrer license" target="_blank">{c.license}</a>.
             </li>
           ))}
         </ul>

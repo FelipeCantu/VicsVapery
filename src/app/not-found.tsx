@@ -7,12 +7,13 @@ export default function NotFound() {
   return (
     <section className="hero hero--404" aria-labelledby="nf-title">
       <VaporSmoke
-        src="/photos/night-window.webp"
-        srcSmall="/photos/night-window-960.webp"
+        src="/photos/smoke-hero.webp"
+        srcSmall="/photos/smoke-hero-960.webp"
         alt=""
-        width={2048}
-        height={1536}
+        width={2400}
+        height={1350}
         focus={[0.3, 0.5]}
+        density={0.8}
         className="hero__vapor"
       />
       <div className="hero__scrim" aria-hidden="true" />

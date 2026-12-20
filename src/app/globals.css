@@ -1,10 +1,10 @@
-/* Vic's Vapery: "a shop window wrapped in vapor". Tokens first, then engine foundation, then the site. */
+/* Vic's Vapery: "the shop wrapped in vapor". Tokens first, then engine foundation, then the site. */
 
 :root {
-  /* Color, by role. Taken from the night window: wet asphalt, fog, steam, a sodium street lamp. */
-  --c-bg: #0f1314;        /* wet asphalt */
+  /* Color, by role. Taken from backlit vapor on black: smoke, steam, one warm amber light. */
+  --c-bg: #0f1314;        /* near-black studio */
   --c-bg-2: #161c1e;      /* the sill */
-  --c-fg: #e8ecea;        /* fog white */
+  --c-fg: #e8ecea;        /* smoke white */
   --c-muted: #a3adad;     /* steam grey (8.0:1 on bg) */
   --c-line: rgb(232 236 234 / 0.16);
   --c-accent: #f2a654;    /* sodium lamp: CTAs, focus, the one warm thing */
@@ -33,7 +33,7 @@
   --header-h: 4rem;
   --maxw: 92rem;
 
-  --radius: 3px;          /* one rule: the slight round of a window pane */
+  --radius: 3px;          /* one rule: a slight softened edge */
 
   --e-out: cubic-bezier(0.16, 1, 0.3, 1);
   --e-inout: cubic-bezier(0.87, 0, 0.13, 1);
@@ -98,7 +98,7 @@ html.lenis, html.lenis body { height: auto; }
 .motion [data-split], .motion [data-reveal] { visibility: hidden; }
 .split-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
 
-/* Curtain: breath fogs the glass between pages */
+/* Curtain: a breath of haze between pages */
 #curtain {
   position: fixed; inset: 0; z-index: var(--z-curtain); pointer-events: none; visibility: hidden;
   background: var(--c-curtain);
@@ -217,7 +217,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .menu-btn { display: none; }
 
-/* ---------- Hero: the fogged window ---------- */
+/* ---------- Hero: backlit vapor ---------- */
 .hero {
   position: relative;
   min-height: max(34rem, 100svh);
@@ -227,15 +227,24 @@ html.lenis, html.lenis body { height: auto; }
 }
 .vapor { position: absolute; inset: 0; z-index: -2; touch-action: pan-y; }
 .vapor__img, .vapor__gl, .vapor__haze { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vapor__img { object-fit: cover; filter: brightness(0.82); }
+.vapor__img { object-fit: cover; }
+/* The shop's own products, lined up on a dark display, standing in the smoke */
+.hero__lineup {
+  position: absolute; right: var(--gutter); top: 22%; width: min(50vw, 100vh); height: auto;
+  filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.6));
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent 100%);
+  mask-image: linear-gradient(#000 70%, transparent 100%);
+}
+@media (max-width: 767px) { .hero__lineup { top: 13%; right: 4vw; width: 92vw; } }
 .vapor__gl { opacity: 0; transition: opacity 1.2s var(--e-out); }
 .vapor.is-gl .vapor__gl { opacity: 1; }
 /* No WebGL or reduced motion: a pre-rendered vapor layer, screen-blended, with one pocket pushed clear. */
 .vapor__haze {
   background: url('/photos/vapor.webp') 50% 100% / cover no-repeat, url('/photos/vapor.webp') 20% 0% / 140% auto no-repeat, rgb(96 102 104 / 0.5);
   mix-blend-mode: screen; opacity: 1;
-  -webkit-mask-image: radial-gradient(ellipse 22% 18% at 70% 34%, transparent 35%, #000 100%);
-  mask-image: radial-gradient(ellipse 22% 18% at 70% 34%, transparent 35%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 30% 20% at 72% 34%, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 30% 20% at 72% 34%, transparent 45%, #000 100%);
   transition: opacity 1.2s var(--e-out);
 }
 .vapor.is-gl .vapor__haze { opacity: 0; }
@@ -739,7 +748,7 @@ html.age-ok .gate { display: none; }
 .checkout--solo { grid-template-columns: minmax(0, 48rem); }
 .page :is(.pdp__more, .related, .colophon) { padding-inline: 0; }
 
-/* Hero wordmark condenses out of the fog with pure CSS, so it paints at first frame (LCP). */
+/* Hero wordmark condenses out of the haze with pure CSS, so it paints at first frame (LCP). */
 @keyframes condense { from { filter: blur(16px); opacity: 0.3; letter-spacing: 0.03em; } to { filter: blur(0); opacity: 1; letter-spacing: -0.01em; } }
 .motion .hero__title { animation: condense 1.6s var(--e-out) 0.1s both; }
 html.motion:not(.age-ok) .hero__title { animation-play-state: paused; }
@@ -803,7 +812,7 @@ html.motion:not(.age-ok) :is(.gallery, .ab-hero__pane) { animation-play-state: p
 .about-page { padding-top: var(--header-h); }
 .about-page > section { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 
-/* Hero: the headline sits half over a fogged pane with one clear stroke wiped through it. */
+/* Hero: the headline sits beside a pane of warm vapor that parts to show a product. */
 .ab-hero {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem var(--gutter); align-items: center;
   min-height: calc(100svh - var(--header-h)); padding-block: clamp(1.25rem, 4vh, 2.5rem);
@@ -823,16 +832,19 @@ html.motion:not(.age-ok) :is(.gallery, .ab-hero__pane) { animation-play-state: p
   aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header-h) - 5rem); width: 100%; justify-self: end;
 }
 .ab-hero__pane img { width: 100%; height: 100%; object-fit: cover; }
+.ab-hero__pane .ab-hero__bg { position: absolute; inset: 0; object-position: 50% 30%; }
 @property --hole { syntax: '<percentage>'; inherits: false; initial-value: 44%; }
-.ab-hero__pane img { filter: brightness(0.85); }
+.ab-hero__pane { background: #050606; }
+.ab-hero__pane .ab-hero__product { position: absolute; left: 50%; bottom: 7%; width: 64%; height: auto; translate: -50% 0; object-fit: contain; filter: drop-shadow(0 1.25rem 2rem rgb(0 0 0 / 0.7)); }
 .ab-hero__smoke {
   position: absolute; inset: 0; overflow: hidden; --hole: 44%;
-  background: rgb(62 68 70 / 0.62);
-  -webkit-mask-image: radial-gradient(ellipse var(--hole) calc(var(--hole) * 0.42) at 52% 44%, transparent 30%, #000 100%);
-  mask-image: radial-gradient(ellipse var(--hole) calc(var(--hole) * 0.42) at 52% 44%, transparent 30%, #000 100%);
+  background: rgb(14 17 18 / 0.3);
+  -webkit-mask-image: radial-gradient(ellipse var(--hole) calc(var(--hole) * 0.5) at 50% 70%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse var(--hole) calc(var(--hole) * 0.5) at 50% 70%, transparent 30%, #000 100%);
 }
 .ab-hero__plume, .wipe__plume {
   position: absolute; inset: -10% -25%; background: url('/photos/vapor.webp') 50% 50% / cover no-repeat; mix-blend-mode: screen;
+  filter: sepia(0.55) saturate(1.3) brightness(0.85); /* warm the grey vapor toward the amber light */
 }
 .motion .ab-hero__smoke { animation: part 1.8s var(--e-out) 0.5s both; }
 .motion :is(.ab-hero__plume, .wipe__plume) { animation: drift 26s ease-in-out infinite alternate; }
@@ -849,7 +861,7 @@ html.motion:not(.age-ok) .ab-hero__smoke { animation-play-state: paused; }
 .ab-story__h { font-size: var(--t-s); font-weight: 700; font-variation-settings: 'wdth' var(--wdth-ui); padding-top: 0.2rem; }
 .ab-story__col p { color: var(--c-muted); }
 
-/* How shipping works: the signature, three wipes across a fogged pane. */
+/* How shipping works: the signature, three bands of smoke parting over the step drawings. */
 .ab-how { padding-block: var(--section); display: grid; gap: clamp(1.5rem, 4vh, 2.5rem); justify-items: start; }
 .ab-how__head { display: grid; gap: 0.9rem; max-width: 44rem; }
 .ab-how__lede { color: var(--c-muted); }
@@ -858,22 +870,24 @@ html.motion:not(.age-ok) .ab-hero__smoke { animation-play-state: paused; }
   grid-column: 1 / span 6; position: sticky; top: calc(var(--header-h) + 1.5rem);
   height: min(calc(100svh - var(--header-h) - 3rem), 42rem); border-radius: var(--radius); overflow: hidden; isolation: isolate; background: var(--c-bg-2);
 }
-.wipe__img { object-fit: cover; object-position: 60% 50%; filter: brightness(0.9); }
+.wipe__art { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(3, 1fr); padding: 4% 8%; color: var(--c-fg); background: radial-gradient(ellipse 80% 60% at 50% 100%, rgb(242 166 84 / 0.12), transparent 70%), #080a0b; }
+.wipe__cell { display: grid; place-items: center; min-height: 0; }
+.wipe__cell svg { width: 100%; height: 100%; max-width: 26rem; }
 .wipe {
   --p0: clamp(0, calc(var(--wipe) * 3), 1); --p1: clamp(0, calc(var(--wipe) * 3 - 1), 1); --p2: clamp(0, calc(var(--wipe) * 3 - 2), 1);
 }
 /* Each step pushes one band of smoke aside: three soft elliptical pockets that widen with --p. */
 .wipe__smoke {
-  position: absolute; inset: 0; overflow: hidden; background: rgb(58 64 66 / 0.78);
+  position: absolute; inset: 0; overflow: hidden; background: rgb(20 24 25 / 0.9);
   -webkit-mask-image:
-    radial-gradient(ellipse calc(var(--p0) * 78% + 0.1%) 15% at 44% 20%, transparent 40%, #000 100%),
-    radial-gradient(ellipse calc(var(--p1) * 78% + 0.1%) 15% at 56% 50%, transparent 40%, #000 100%),
-    radial-gradient(ellipse calc(var(--p2) * 78% + 0.1%) 15% at 46% 80%, transparent 40%, #000 100%);
+    radial-gradient(ellipse calc(var(--p0) * 90% + 0.1%) 19% at 50% 17%, transparent 40%, #000 100%),
+    radial-gradient(ellipse calc(var(--p1) * 90% + 0.1%) 19% at 50% 50%, transparent 40%, #000 100%),
+    radial-gradient(ellipse calc(var(--p2) * 90% + 0.1%) 19% at 50% 83%, transparent 40%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse calc(var(--p0) * 78% + 0.1%) 15% at 44% 20%, transparent 40%, #000 100%),
-    radial-gradient(ellipse calc(var(--p1) * 78% + 0.1%) 15% at 56% 50%, transparent 40%, #000 100%),
-    radial-gradient(ellipse calc(var(--p2) * 78% + 0.1%) 15% at 46% 80%, transparent 40%, #000 100%);
+    radial-gradient(ellipse calc(var(--p0) * 90% + 0.1%) 19% at 50% 17%, transparent 40%, #000 100%),
+    radial-gradient(ellipse calc(var(--p1) * 90% + 0.1%) 19% at 50% 50%, transparent 40%, #000 100%),
+    radial-gradient(ellipse calc(var(--p2) * 90% + 0.1%) 19% at 50% 83%, transparent 40%, #000 100%);
   mask-composite: intersect;
 }
 .wipe__steps { grid-column: 8 / -1; list-style: none; padding: 0; display: grid; }
@@ -901,12 +915,12 @@ html.motion:not(.age-ok) .ab-hero__smoke { animation-play-state: paused; }
 .ab-brand__meta { font-size: var(--t-s); color: var(--c-muted); transition: color 0.4s, translate 0.6s var(--e-out); }
 .ab-brand:hover .ab-brand__meta { color: var(--c-fg); translate: -0.4em 0; }
 
-/* Closing CTA, on wet glass */
+/* Closing CTA, on dark vapor */
 .about-page > .ab-cta {
   max-width: none; margin-top: var(--section); position: relative; isolation: isolate; overflow: clip;
   padding: clamp(4rem, 14vh, 8rem) max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
   display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 2rem;
-  background: linear-gradient(rgb(15 19 20 / 0.72), rgb(15 19 20 / 0.72)), url('/photos/condensation-macro.webp') center / cover;
+  background: linear-gradient(90deg, rgb(8 10 11 / 0.9), rgb(8 10 11 / 0.35)), url('/photos/smoke-ribbon.webp') 70% 40% / cover, #050606;
 }
 .ab-cta__title { font-size: var(--t-xl); line-height: 0.9; font-weight: 800; font-variation-settings: 'wdth' var(--wdth-display); max-width: 14ch; letter-spacing: -0.01em; }
 
@@ -919,6 +933,7 @@ html.motion:not(.age-ok) .ab-hero__smoke { animation-play-state: paused; }
   .ab-hero { min-height: 0; align-items: start; }
   .ab-hero__text, .ab-hero__pane { grid-column: 1 / -1; grid-row: auto; }
   .ab-hero__pane { aspect-ratio: 16 / 10; max-height: none; }
+  .ab-hero__pane .ab-hero__product { width: 40%; bottom: 6%; }
   .ab-story__title, .ab-story__cols { grid-column: 1 / -1; position: static; }
   .wipe { grid-template-columns: 1fr; gap: 0; }
   .wipe__pane { grid-column: 1; height: 36svh; z-index: 2; top: calc(var(--header-h) + 0.5rem); }

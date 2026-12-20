@@ -1,6 +1,6 @@
 'use client';
-// The signature: a shop window wrapped in vapor. Soft plumes of smoke curl upward over the night
-// photo, lit amber from below like a street lamp through haze. The pointer (or a finger) pushes the
+// The signature: the shop wrapped in vapor. Soft plumes of smoke curl upward over a dark, warm-lit
+// vapor photograph and the product lineup, lit amber from below. The pointer (or a finger) pushes the
 // smoke aside to show what is behind it; the cleared pocket swirls at its rim and slowly fills back in.
 //
 // One driver: a small "density" canvas (white = smoke, black = cleared) that the shader reads every
@@ -19,7 +19,7 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec2 vUv; out vec4 o;
 uniform sampler2D uMask;
-uniform vec2 uRes; uniform float uTime; uniform vec2 uLight; uniform vec2 uTexel;
+uniform vec2 uRes; uniform float uTime; uniform vec2 uLight; uniform vec2 uTexel; uniform float uDensity;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f);
   return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y); }
@@ -52,10 +52,10 @@ void main(){
   // the pocket's edge refills in billows, not as a flat fade
   float mm = smoothstep(.12, .88, m + (fbm(p * 2.4 - t * .12) - .5) * .5);
   // a thin haze everywhere, so every pocket you open reads
-  float a = clamp(max(d, .3) * mm, 0., 1.) * .94;
+  float a = clamp(max(d, .3 * uDensity) * mm, 0., 1.) * .94 * uDensity;
 
   float glow = smoothstep(1.25, 0., length((uv - uLight) * vec2(ra, 1.)));
-  vec3 cool = vec3(.60, .64, .66), amber = vec3(.95, .64, .33);
+  vec3 cool = vec3(.66, .63, .59), amber = vec3(.95, .64, .33);
   vec3 col = mix(cool * .45, cool * 1.05, lit) + amber * glow * (.18 + .55 * lit);
   // a brighter rim where smoke curls back over a pocket
   col += .12 * smoothstep(.2, .5, m) * smoothstep(.85, .5, m);
@@ -73,11 +73,19 @@ type Props = {
   focus?: [number, number];
   /** Where the amber light sits (0..1, from top left). */
   light?: [number, number];
+  /** Overall smoke opacity, 0..1 (1 = thick enough to hide the photo). */
+  density?: number;
+  /** Where the entry stir circles (0..1), desktop and phone. */
+  stir?: { desktop: [number, number]; phone: [number, number] };
   className?: string;
+  /** Layers drawn over the smoke, e.g. the product lineup standing in it. */
+  children?: React.ReactNode;
 };
 
-export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.5], light = [0.72, 0.95], className }: Props) {
+export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.5], light = [0.72, 0.95], stir, density = 1, className, children }: Props) {
   const [lx, ly] = light;
+  const [sdx, sdy] = stir?.desktop ?? [0.7, 0.36];
+  const [spx, spy] = stir?.phone ?? [0.52, 0.3];
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -116,6 +124,7 @@ export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.
     const uRes = u('uRes'), uTime = u('uTime'), uTexel = u('uTexel');
     gl.uniform1i(u('uMask'), 0);
     gl.uniform2f(u('uLight'), lx, ly);
+    gl.uniform1f(u('uDensity'), density);
     gl.clearColor(0, 0, 0, 0);
 
     const tex = gl.createTexture();
@@ -215,7 +224,7 @@ export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.
     const playIntro = () => {
       if (introTl) return;
       const small = innerWidth < 768;
-      const cx = small ? 0.52 : 0.7, cy = small ? 0.3 : 0.36, rx = small ? 0.34 : 0.2, ry = small ? 0.12 : 0.2;
+      const cx = small ? spx : sdx, cy = small ? spy : sdy, rx = small ? 0.34 : 0.2, ry = small ? 0.12 : 0.2;
       const p = { k: 0 };
       introTl = gsap.timeline({ delay: 0.3 });
       introTl.to(p, {
@@ -255,7 +264,7 @@ export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.
       el.classList.remove('is-gl');
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [lx, ly]);
+  }, [lx, ly, sdx, sdy, spx, spy, density]);
 
   return (
     <div ref={root} className={`vapor ${className || ''}`}>
@@ -275,6 +284,7 @@ export function VaporSmoke({ src, srcSmall, alt, width, height, focus = [0.5, 0.
       />
       <div className="vapor__haze" aria-hidden="true" />
       <canvas ref={canvas} className="vapor__gl" aria-hidden="true" />
+      {children}
     </div>
   );
 }

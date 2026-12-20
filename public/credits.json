@@ -1,29 +1,35 @@
 {
-  "note": "Free-license atmosphere photos used on the site, optimized to WebP. Product photos are the shop's own, served from Sanity.",
+  "note": "Atmosphere photos: free-license smoke photography from Wikimedia Commons, cropped and colour graded to warm amber on black (ShareAlike: graded versions carry the same license). public/photos/vapor.webp is procedurally generated for this site. Product photos (lineup*.webp are cut-outs of them) come from the shop's own Sanity library.",
   "photos": [
     {
-      "file": "/photos/night-window.webp",
-      "subject": "City lights through a rain-speckled window",
-      "author": "Riley Briggs",
-      "source": "https://unsplash.com/photos/cSe3oKQ03OQ",
-      "license": "Unsplash License",
-      "licenseUrl": "https://unsplash.com/license"
+      "file": "/photos/smoke-hero.webp",
+      "also": [
+        "/photos/smoke-hero-960.webp"
+      ],
+      "title": "Scent, smoke and light (32794819654)",
+      "author": "Tom Ek",
+      "source": "https://commons.wikimedia.org/wiki/File:Scent,_smoke_and_light_(32794819654).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "cropped (incense stick removed), converted to warm amber grade"
     },
     {
-      "file": "/photos/condensation-macro.webp",
-      "subject": "Condensation on glass, close up",
-      "author": "Christian Hebell",
-      "source": "https://unsplash.com/photos/A6S-q3D67Ss",
-      "license": "Unsplash License",
-      "licenseUrl": "https://unsplash.com/license"
+      "file": "/photos/smoke-ribbon.webp",
+      "title": "Scent, smoke and light (33485066232)",
+      "author": "Tom Ek",
+      "source": "https://commons.wikimedia.org/wiki/File:Scent,_smoke_and_light_(33485066232).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "cropped (incense stick removed), converted to warm amber grade"
     },
     {
-      "file": "/photos/night-condensation.webp",
-      "subject": "Night condensation on a window",
-      "author": "Doggo19292",
-      "source": "https://commons.wikimedia.org/wiki/File:Night_Condensation.jpg",
-      "license": "Attribution (Wikimedia Commons)",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Night_Condensation.jpg"
+      "file": "/photos/smoke-plume.webp",
+      "title": "Smoke with colors",
+      "author": "גל כהן",
+      "source": "https://commons.wikimedia.org/wiki/File:Smoke_with_colors.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "cropped, converted to warm amber grade"
     }
   ]
 }

@@ -1,19 +1,18 @@
 'use client';
 // About page signature: "the smoke parts". A pane of vapor sits beside the shipping sequence. As
-// each step scrolls past, one band of smoke is pushed aside, so by the last step the view behind it
-// is clear. One driver (section scroll progress, 0..1) sets --wipe on the section; every band and
+// each step scrolls past, one band of smoke is pushed aside to show that step's drawing (ID check,
+// plain box, doorstep signature), so by the last step the whole pane is clear. One driver (section scroll progress, 0..1) sets --wipe on the section; every band and
 // step marker reads that one variable in CSS. The smoke itself drifts slowly at rest.
 // Without JS or under reduced motion --wipe stays at its CSS default of 1: the smoke has parted.
 import { useRef } from 'react';
-import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePage } from '@/engine/next';
 import { prefersReducedMotion } from '@/engine/env';
 
-type Step = { title: string; body: React.ReactNode };
+type Step = { title: string; body: React.ReactNode; art: React.ReactNode };
 
-export function WipeSequence({ steps, src, alt }: { steps: Step[]; src: string; alt: string }) {
+export function WipeSequence({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   usePage(() => {
@@ -34,7 +33,7 @@ export function WipeSequence({ steps, src, alt }: { steps: Step[]; src: string; 
   return (
     <div className="wipe" ref={ref} style={{ ['--n' as string]: steps.length }}>
       <figure className="wipe__pane">
-        <Image className="wipe__img" src={src} alt={alt} fill sizes="(max-width: 899px) 100vw, 45vw" />
+        <div className="wipe__art">{steps.map((s) => <div key={s.title} className="wipe__cell">{s.art}</div>)}</div>
         <span className="wipe__smoke" aria-hidden="true"><span className="wipe__plume" /></span>
       </figure>
       <ol className="wipe__steps" role="list">

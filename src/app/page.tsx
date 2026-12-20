@@ -25,14 +25,29 @@ export default async function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <VaporSmoke
-          src="/photos/night-window.webp"
-          srcSmall="/photos/night-window-960.webp"
-          alt="City lights at night seen through a rain-speckled shop window"
-          width={2048}
-          height={1536}
-          focus={[0.62, 0.55]}
+          src="/photos/smoke-hero.webp"
+          srcSmall="/photos/smoke-hero-960.webp"
+          alt=""
+          width={2400}
+          height={1350}
+          focus={[0.62, 0.45]}
+          light={[0.74, 0.86]}
+          density={0.62}
+          stir={{ desktop: [0.72, 0.36], phone: [0.5, 0.22] }}
           className="hero__vapor"
-        />
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero__lineup"
+            src="/photos/lineup.webp"
+            srcSet="/photos/lineup-800.webp 800w, /photos/lineup.webp 1600w"
+            sizes="(max-width: 767px) 92vw, 52vw"
+            width={1600}
+            height={529}
+            alt="Lost Mary, Elf Bar, HQD and SnowWolf disposables lined up on a dark display"
+            decoding="async"
+          />
+        </VaporSmoke>
         <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__content">
           <p className="hero__kicker">Online vape shop, for adults 21 and over</p>
@@ -94,7 +109,7 @@ export default async function Home() {
 
       <section className="ordering" id="ordering" aria-labelledby="ordering-title">
         <div className="ordering__bg" aria-hidden="true">
-          <Image src="/photos/condensation-macro.webp" alt="" fill sizes="100vw" />
+          <Image src="/photos/smoke-ribbon.webp" alt="" fill sizes="100vw" />
         </div>
         <div className="ordering__inner">
           <h2 id="ordering-title" className="h2" data-split="lines">How an order reaches you</h2>

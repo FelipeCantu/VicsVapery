@@ -1,5 +1,5 @@
 'use client';
-// Product photo on a fog plate. Pointer: a loupe that follows the cursor (a clear circle on glass).
+// Product photo on a light plate. Pointer: a loupe that follows the cursor.
 // Sanity holds one photo per product today; more images would slot in as thumbnails here.
 import { useRef } from 'react';
 import { NicotineWarning } from '../NicotineWarning';

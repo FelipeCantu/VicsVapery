@@ -1,4 +1,4 @@
-// Page transitions: breath fogs the glass, the next page clears through it.
+// Page transitions: a breath of haze passes over, the next page clears through it.
 import { gsap } from 'gsap';
 import { ease, prefersReducedMotion } from './env';
 
