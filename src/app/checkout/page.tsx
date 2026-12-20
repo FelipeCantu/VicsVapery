@@ -23,15 +23,14 @@ export default async function CheckoutPage() {
       <p>
         We are finishing the age verification and payment setup that every online vape order needs. Until it is live, no order can be placed or paid for here. Your bag is saved on this device.
       </p>
-      <p>To order today, contact the shop directly:</p>
+      <p>Questions in the meantime? Our support team can help with products and flavors:</p>
       <dl className="facts facts--soon">
-        <div><dt>Phone</dt><dd><Fact fact={store.phone} /></dd></div>
         <div><dt>Email</dt><dd><Fact fact={store.email} /></dd></div>
-        <div><dt>Hours</dt><dd><Fact fact={store.hours} /></dd></div>
-        <div><dt>Address</dt><dd><Fact fact={store.address.street} /></dd></div>
+        <div><dt>Phone</dt><dd><Fact fact={store.phone} /></dd></div>
+        <div><dt>Replies</dt><dd><Fact fact={store.responseTime} /></dd></div>
       </dl>
       <div className="soon__ctas">
-        <Link href="/contact" className="btn btn--solid"><span className="btn__label">Contact the shop</span></Link>
+        <Link href="/contact" className="btn btn--solid"><span className="btn__label">Contact support</span></Link>
         <Link href="/shop" className="btn btn--ghost"><span className="btn__label">Keep browsing</span></Link>
       </div>
     </section>

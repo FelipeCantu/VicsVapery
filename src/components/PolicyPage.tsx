@@ -11,7 +11,7 @@ export function PolicyPage({ title, lede, updated = 'December 2026', children }:
       </header>
       <div className="prose prose--policy">
         {children}
-        <p className="prose__updated">Last updated {updated}. Questions? <Link className="link" href="/contact">Contact the shop</Link>.</p>
+        <p className="prose__updated">Last updated {updated}. Questions? <Link className="link" href="/contact">Contact support</Link>.</p>
       </div>
     </article>
   );

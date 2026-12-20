@@ -114,7 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {related.length > 0 && (
         <section className="related" aria-labelledby="related-title">
-          <h2 id="related-title" className="h3">{p.category === 'more' ? 'More on the shelf' : `More ${p.categoryLabel.toLowerCase()}`}</h2>
+          <h2 id="related-title" className="h3">{p.category === 'more' ? 'More to browse' : `More ${p.categoryLabel.toLowerCase()}`}</h2>
           <ul className="grid grid--related" role="list">
             {related.map((r) => <li key={r.slug}><ProductCard p={r} /></li>)}
           </ul>

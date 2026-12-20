@@ -27,11 +27,11 @@ export function Footer() {
           </ul>
         </div>
         <div className="footer__col">
-          <h2 className="footer__h">Store</h2>
+          <h2 className="footer__h">Help</h2>
           <ul>
             <li><Link className="link" href="/about">About</Link></li>
-            <li><Link className="link" href="/contact">Contact</Link></li>
-            <li><Fact fact={store.hours} /></li>
+            <li><Link className="link" href="/contact">Contact and FAQ</Link></li>
+            <li><Fact fact={store.email} href={store.email.placeholder ? undefined : `mailto:${store.email.value}`} /></li>
             <li><Fact fact={store.phone} /></li>
           </ul>
         </div>
@@ -52,7 +52,7 @@ export function Footer() {
       </div>
       <div className="footer__base">
         <p className="footer__word" aria-hidden="true">Vic’s Vapery</p>
-        <p className="footer__copy">© {year} Vic’s Vapery. All product names belong to their makers.</p>
+        <p className="footer__copy">© {year} Vic’s Vapery. Online store, shipping within the US to adults 21+. All product names belong to their makers.</p>
       </div>
     </footer>
   );

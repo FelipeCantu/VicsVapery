@@ -17,7 +17,7 @@ export default function Terms() {
       <h2>Product use</h2>
       <p>Our products contain nicotine, an addictive chemical. They are not intended for use by anyone under 21, by people who are pregnant or breastfeeding, or by anyone with a health condition who has not asked a doctor. We make no claims that any product is safer than another tobacco product or helps anyone stop smoking. Keep products away from children and pets.</p>
       <h2>Who we are</h2>
-      <p>The store is operated by <Fact fact={store.legalEntity} />, license <Fact fact={store.licenseNumber} />.</p>
+      <p>Vic’s Vapery is an online store; orders are placed only through this website and shipped to the buyer. The store is operated by <Fact fact={store.legalEntity} />, license <Fact fact={store.licenseNumber} />.</p>
     </PolicyPage>
   );
 }

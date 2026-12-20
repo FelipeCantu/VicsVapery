@@ -1,38 +1,118 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { WipeSequence } from '@/components/about/WipeSequence';
 import { credits } from '@/data/credits';
+import { shipping } from '@/data/shipping';
+import { getBrands, getProducts } from '@/lib/products';
+import { isOrderingEnabled } from '@/lib/ordering';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'About the shop',
-  description: "Vic's Vapery is a small vape shop for adults 21+: a short list of disposables and e-liquids from brands we stock and know, sold with real age checks.",
+  title: 'About',
+  description: "Vic's Vapery is an online vape shop for adults 21+: a short list of disposables and e-liquids, age checked at checkout and signed for on delivery.",
 };
 
-export default function About() {
+export default async function About() {
+  const products = await getProducts();
+  const brands = getBrands(products);
+  const sold = products.filter((p) => p.category !== 'more');
+  const flavorCount = sold.reduce((s, p) => s + p.flavors.length, 0);
+  const ordering = isOrderingEnabled();
+  const age = shipping.minimumAge;
+
+  const steps = [
+    {
+      title: 'Checked before you pay',
+      body: <>At checkout an age verification service matches your name, date of birth and address against identity records. If it cannot confirm you are {age} or older, it asks for a photo of your ID. Unverified orders are cancelled and never charged.</>,
+    },
+    {
+      title: 'Packed plain',
+      body: <>Your order ships in a plain outer box with no product branding on the outside, labeled only as federal law requires for tobacco products.</>,
+    },
+    {
+      title: 'Signed for at the door',
+      body: <>The carrier hands the box only to an adult {age} or older who shows a valid ID and signs. Nothing is left on a porch or in a mailbox.</>,
+    },
+  ];
+
   return (
-    <div className="page page--about">
-      <div className="about">
-        <header className="about__head">
-          <h1 className="h1">A short list, kept behind the glass</h1>
-          <p className="page__lede">
-            Vic’s Vapery is a small shop for adult vapers. We would rather stock a few lines we know well than a wall of everything.
+    <div className="about-page">
+      <section className="ab-hero" aria-labelledby="about-title">
+        <div className="ab-hero__text">
+          <p className="ab-hero__kicker">About Vic’s Vapery</p>
+          <h1 id="about-title" className="ab-hero__title">
+            <span>A vape shop</span> <span>that lives online</span>
+          </h1>
+          <p className="ab-hero__lede">
+            A short list of disposables and e-liquids, sold on the web and shipped across the US to adults {age} and over. Every order is placed here, checked here and signed for at your door.
           </p>
-        </header>
-        <figure className="about__img">
-          <Image src="/photos/night-condensation.webp" alt="Condensation beading on a window at night, a street light glowing through it" width={1200} height={1600} sizes="(max-width: 899px) 100vw, 38vw" priority />
-        </figure>
-        <div className="about__body prose">
-          <h2>What’s on the counter</h2>
-          <p>Multi-packs of disposables from Elf Bar, Lost Mary, HQD and SnowWolf, and bottled e-liquid from Juice Head. Every product page lists each flavor we carry, its strength and its pack size, so there is no guessing about what arrives.</p>
-          <h2>How we sell</h2>
-          <p>Only to adults 21 and over. Online orders go through an age verification check before payment and ship with adult signature delivery. In the shop, we check ID at the counter, every time, whatever your age looks like.</p>
-          <p>We don’t make health claims about any product and we won’t tell you vaping is good for you. If you have questions about a device, a flavor or an order, ask us.</p>
-          <p><Link className="arrow-link" href="/shop"><span className="roll" data-text="See what’s in stock">See what’s in stock</span><span className="arrow" aria-hidden="true">→</span></Link></p>
+          <div className="ab-hero__ctas">
+            <Link href="/shop" className="btn btn--solid" data-magnetic="0.15"><span className="btn__label">Browse the shop</span></Link>
+            <a href="#how" className="btn btn--ghost" data-no-transition><span className="btn__label">How shipping works</span></a>
+          </div>
         </div>
-      </div>
-      <section className="colophon" id="colophon" aria-labelledby="colophon-title">
-        <h2 id="colophon-title" className="h3">Colophon</h2>
-        <p>Set in Archivo by Omnibus-Type. Product photos are the shop’s own. Atmosphere photos are free-license, used with thanks:</p>
+        <figure className="ab-hero__pane">
+          <Image src="/photos/night-condensation.webp" alt="Condensation beading on a window at night, a street light glowing through it" width={1200} height={1600} sizes="(max-width: 899px) 100vw, 40vw" priority />
+          <span className="ab-hero__smoke" aria-hidden="true"><span className="ab-hero__plume" /></span>
+        </figure>
+      </section>
+
+      <section className="ab-story" aria-labelledby="story-title">
+        <h2 id="story-title" className="ab-story__title" data-split="lines">Fewer lines, known well.</h2>
+        <div className="ab-story__cols">
+          <div className="ab-story__col" data-reveal>
+            <h3 className="ab-story__h">Who it’s for</h3>
+            <p>Adult vapers, {age} and over, who know what they like and would rather have it delivered than go looking for it.</p>
+          </div>
+          <div className="ab-story__col" data-reveal data-delay="0.06">
+            <h3 className="ab-story__h">What it carries</h3>
+            <p>Multi-packs of disposables and bottled e-liquid: {sold.length} products and {flavorCount} flavors right now. Every product page lists each flavor, its strength and its pack size, so there is no guessing about what arrives.</p>
+          </div>
+          <div className="ab-story__col" data-reveal data-delay="0.12">
+            <h3 className="ab-story__h">How ordering works</h3>
+            <p>
+              Your bag lives in your browser until you check out. Payment happens on a secure hosted page, after the age check.
+              {ordering ? '' : ' Online ordering opens soon; until then you can browse everything.'} We don’t make health claims about any product.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ab-how" id="how" aria-labelledby="how-title">
+        <div className="ab-how__head">
+          <h2 id="how-title" className="h2" data-split="lines">From checkout to your door</h2>
+          <p className="ab-how__lede" data-reveal>Three steps between your bag and your door. Scroll, and each one pushes a little more of the smoke aside.</p>
+        </div>
+        <WipeSequence steps={steps} src="/photos/night-window.webp" alt="City lights at night seen through a rain-speckled window" />
+        <Link href="/shipping" className="arrow-link"><span className="roll" data-text="Full shipping and age verification policy">Full shipping and age verification policy</span><span className="arrow" aria-hidden="true">→</span></Link>
+      </section>
+
+      {brands.length > 0 && (
+        <section className="ab-brands" aria-labelledby="brands-title">
+          <h2 id="brands-title" className="h3 ab-brands__title">Brands we carry</h2>
+          <ul className="ab-brands__list" role="list">
+            {brands.map((b) => (
+              <li key={b.name}>
+                <Link href={b.href} className="ab-brand">
+                  <span className="ab-brand__name"><span className="roll" data-text={b.name}>{b.name}</span></span>
+                  <span className="ab-brand__meta">{b.categories.join(', ')} · {b.count} {b.count === 1 ? 'product' : 'products'} · {b.flavors} {b.flavors === 1 ? 'flavor' : 'flavors'}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="ab-cta" aria-labelledby="cta-title">
+        <h2 id="cta-title" className="ab-cta__title" data-split="lines">The smoke has cleared. Have a look.</h2>
+        <Link href="/shop" className="btn btn--solid" data-magnetic="0.15"><span className="btn__label">See what’s in stock</span></Link>
+      </section>
+
+      <section className="colophon ab-colophon" id="colophon" aria-labelledby="colophon-title">
+        <h2 id="colophon-title" className="ab-colophon__h">Colophon</h2>
+        <p>Set in Archivo by Omnibus-Type. Product photos come from the shop’s own library. Atmosphere photos are free-license, used with thanks:</p>
         <ul>
           {credits.map((c) => (
             <li key={c.file}>

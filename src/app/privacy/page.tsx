@@ -25,7 +25,7 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>Order and verification records are kept for as long as the law requires sellers of tobacco products to keep them, then deleted.</p>
       <h2>Your choices</h2>
-      <p>You can ask for a copy of your data, or ask us to correct or delete it where the law allows. Contact the shop and we will answer within 30 days.</p>
+      <p>You can ask for a copy of your data, or ask us to correct or delete it where the law allows. Contact support and we will answer within 30 days.</p>
     </PolicyPage>
   );
 }

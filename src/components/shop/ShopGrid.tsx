@@ -65,7 +65,7 @@ export function ShopGrid({ products, cards, categories }: {
           {visible.map((p) => <li key={p.slug}>{cards[p.slug]}</li>)}
         </ul>
       ) : (
-        <p className="empty">Nothing on this shelf right now. Try another category or show out of stock items.</p>
+        <p className="empty">Nothing in this category right now. Try another category or show out of stock items.</p>
       )}
     </>
   );

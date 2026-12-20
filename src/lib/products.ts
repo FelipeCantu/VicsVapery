@@ -1,7 +1,7 @@
 import type { PortableTextBlock } from '@portabletext/react';
 import { sanity, sanityLive, urlFor } from './sanity';
 
-/** Sanity document types that hold products, mapped to the shop's three shelves. */
+/** Sanity document types that hold products, mapped to the shop's three categories. */
 export const CATEGORIES = {
   disposablepost: { id: 'disposables', label: 'Disposables' },
   eliquidpost: { id: 'e-liquids', label: 'E-liquids' },
@@ -142,4 +142,32 @@ export function productSpecs(p: Product) {
   };
   const puffs = p.title.match(/([\d,]+)\s*puff/i)?.[1]?.replace(/,/g, '');
   return { pack: same('pack'), strength: same('strength'), volume: same('volume'), puffs: puffs ? Number(puffs) : null };
+}
+
+/** Brand names, read from product titles (Sanity has no brand field). Only disposables and e-liquids. */
+const BRAND_RULES: [RegExp, string][] = [
+  [/^elf ?bar/i, 'Elf Bar'],
+  [/^lost ?mary/i, 'Lost Mary'],
+  [/^hqd/i, 'HQD'],
+  [/^snow ?wolf/i, 'SnowWolf'],
+  [/^juice ?head/i, 'Juice Head'],
+];
+export type Brand = { name: string; count: number; flavors: number; categories: string[]; href: string };
+export function brandOf(title: string) {
+  for (const [re, name] of BRAND_RULES) if (re.test(title)) return name;
+  const w = title.trim().split(/\s+/)[0] ?? title;
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
+export function getBrands(products: Product[]): Brand[] {
+  const map = new Map<string, Brand>();
+  for (const p of products) {
+    if (p.category === 'more') continue;
+    const name = brandOf(p.title);
+    const b = map.get(name) ?? { name, count: 0, flavors: 0, categories: [], href: `/shop?c=${p.category}` };
+    b.count += 1;
+    b.flavors += p.flavors.length;
+    if (!b.categories.includes(p.categoryLabel)) b.categories.push(p.categoryLabel);
+    map.set(name, b);
+  }
+  return [...map.values()];
 }

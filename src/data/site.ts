@@ -1,4 +1,5 @@
-// All store facts and site copy in one place.
+// All store facts and site copy in one place. Vic's Vapery is an online store only: there is no
+// physical shop, so there is deliberately no street address or opening hours here.
 // Anything marked `placeholder: true` is NOT real yet: the owner must supply it before launch.
 // The site shows those fields with a quiet "details coming soon" treatment instead of inventing them.
 
@@ -15,23 +16,20 @@ export const store = {
   legalEntity: todo('Legal business name'),
   /** State tobacco / vapor retailer license or permit number. */
   licenseNumber: todo('Retailer license number'),
-  address: {
-    street: todo('Street address'),
-    city: todo('City'),
-    region: todo('State'),
-    postal: todo('ZIP'),
-  },
-  phone: todo('Phone number'),
-  email: todo('Order and support email'),
-  hours: todo('Opening hours'),
+  /** Support line for order and product questions. */
+  phone: todo('Support phone'),
+  /** Support inbox; shown as a mailto link once filled in. */
+  email: todo('Support email'),
+  /** How fast a person replies, e.g. 'Within one business day'. */
+  responseTime: todo('Reply time'),
 } as const;
 
 export const site = {
   url: SITE_URL,
   name: store.name,
-  title: "Vic's Vapery | Disposables and e-liquids for adults 21+",
+  title: "Vic's Vapery | Online vape shop for adults 21+",
   description:
-    "Disposables and e-liquids from Elf Bar, Lost Mary, HQD, SnowWolf and Juice Head. Adults 21+ only, ID verified at checkout.",
+    "An online vape shop for adults 21+: Elf Bar, Lost Mary, HQD, SnowWolf and Juice Head, age verified at checkout and signed for on delivery.",
   nav: [
     { href: '/shop', label: 'Shop' },
     { href: '/about', label: 'About' },

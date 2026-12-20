@@ -31,7 +31,7 @@ export function CartView({ catalog }: { catalog: Catalog }) {
   if (priced.length === 0) {
     return (
       <div className="empty empty--bag">
-        <p>Your bag is empty. The glass is clear, the shelves are full.</p>
+        <p>Your bag is empty. Everything in stock is waiting in the shop.</p>
         <Link href="/shop" className="btn btn--solid"><span className="btn__label">Browse the shop</span></Link>
       </div>
     );

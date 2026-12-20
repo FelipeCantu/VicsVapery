@@ -18,7 +18,7 @@ export default async function Shop() {
       <header className="page__head">
         <h1 className="h1">The shop</h1>
         <p className="page__lede">
-          {products.length} products across three shelves. Prices are per box or bottle; pack sizes are on each card.
+          {products.length} products in three categories. Prices are per box or bottle; pack sizes are on each card.
         </p>
       </header>
       {products.length > 0 ? (
@@ -28,7 +28,7 @@ export default async function Shop() {
           categories={CATEGORY_LIST.map((c) => ({ id: c.id, label: c.label }))}
         />
       ) : (
-        <p className="empty">The shelves are being restocked. Check back shortly.</p>
+        <p className="empty">The catalog is being restocked. Check back shortly.</p>
       )}
     </div>
   );
