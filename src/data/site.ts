@@ -3,7 +3,7 @@
 // The site shows those fields with a quiet "details coming soon" treatment instead of inventing them.
 
 /** The one domain constant. Used for metadata, canonical URLs, sitemap and JSON-LD. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://vicsvapery.com').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://vics-vapery.vercel.app').replace(/\/$/, '');
 
 export type Fact = { value: string; placeholder: boolean };
 const todo = (hint: string): Fact => ({ value: hint, placeholder: true });
