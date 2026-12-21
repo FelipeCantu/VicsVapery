@@ -62,7 +62,7 @@ export function AgeGate() {
         <p className="gate__mark" aria-hidden="true">21+</p>
         <p id="gate-title" className="gate__title">Are you 21 or older?</p>
         <p id="gate-text" className="gate__text">
-          Vic’s Vapery sells nicotine products to adults 21 and over only. Orders are ID checked at checkout and need an adult signature on delivery.
+          Halfmoon Vapor sells nicotine products to adults 21 and over only. Orders are ID checked at checkout and need an adult signature on delivery.
         </p>
         <div className="gate__actions">
           <button ref={yes} type="button" className="btn btn--solid" onClick={confirm}>

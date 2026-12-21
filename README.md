@@ -1,6 +1,6 @@
-# Vic's Vapery
+# Halfmoon Vapor
 
-Online store for Vic's Vapery (adults 21+). The business is online only: there is no physical shop, address or opening hours. Next.js App Router + TypeScript, products from Sanity (`9la5iz9r` / `production`, read-only).
+Online store for Halfmoon Vapor (adults 21+). The business is online only: there is no physical shop, address or opening hours. Next.js App Router + TypeScript, products from Sanity (`9la5iz9r` / `production`, read-only).
 
 ```bash
 npm install

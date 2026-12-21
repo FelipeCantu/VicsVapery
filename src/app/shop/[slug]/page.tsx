@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const price = p.price != null ? ` ${money(p.price)}.` : '';
   return {
     title: p.title,
-    description: `${p.title} at Vic's Vapery.${price} ${p.flavors.length > 1 ? `${p.flavors.length} flavors. ` : ''}Adults 21+ only; ID verified at checkout.`.slice(0, 160),
+    description: `${p.title} at Halfmoon Vapor.${price} ${p.flavors.length > 1 ? `${p.flavors.length} flavors. ` : ''}Adults 21+ only; ID verified at checkout.`.slice(0, 160),
     openGraph: p.image ? { images: [{ url: ogImage(p.image.src), width: 1200, height: 630 }] } : undefined,
   };
 }

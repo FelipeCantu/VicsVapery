@@ -2,9 +2,9 @@
   "note": "Atmosphere photos: free-license smoke photography from Wikimedia Commons, cropped and colour graded to warm amber on black (ShareAlike: graded versions carry the same license). public/photos/vapor.webp is procedurally generated for this site. Product photos (lineup*.webp are cut-outs of them) come from the shop's own Sanity library.",
   "photos": [
     {
-      "file": "/photos/smoke-hero.webp",
+      "file": "/photos/moon-hero.webp",
       "also": [
-        "/photos/smoke-hero-960.webp"
+        "/photos/moon-hero-960.webp"
       ],
       "title": "Scent, smoke and light (32794819654)",
       "author": "Tom Ek",
@@ -14,7 +14,7 @@
       "changes": "cropped (incense stick removed), converted to warm amber grade"
     },
     {
-      "file": "/photos/smoke-ribbon.webp",
+      "file": "/photos/moon-ribbon.webp",
       "title": "Scent, smoke and light (33485066232)",
       "author": "Tom Ek",
       "source": "https://commons.wikimedia.org/wiki/File:Scent,_smoke_and_light_(33485066232).jpg",
@@ -23,7 +23,7 @@
       "changes": "cropped (incense stick removed), converted to warm amber grade"
     },
     {
-      "file": "/photos/smoke-plume.webp",
+      "file": "/photos/moon-plume.webp",
       "title": "Smoke with colors",
       "author": "גל כהן",
       "source": "https://commons.wikimedia.org/wiki/File:Smoke_with_colors.jpg",

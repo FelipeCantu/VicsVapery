@@ -6,13 +6,13 @@ import { shipping } from '@/data/shipping';
 
 export const metadata: Metadata = {
   title: 'Contact and FAQ',
-  description: "Email or call Vic's Vapery support about products, orders, age verification, shipping and mail-in returns. Online store, adults 21+.",
+  description: "Email or call Halfmoon Vapor support about products, orders, age verification, shipping and mail-in returns. Online store, adults 21+.",
 };
 
 const faq: { q: string; a: React.ReactNode }[] = [
   {
     q: 'Is there a shop I can buy from in person?',
-    a: <>No. Vic’s Vapery is an online store only. Every order is placed on this site and shipped to a US address.</>,
+    a: <>No. Halfmoon Vapor is an online store only. Every order is placed on this site and shipped to a US address.</>,
   },
   {
     q: 'How does the age check work?',
@@ -42,7 +42,7 @@ export default function Contact() {
     <div className="page page--contact">
       <header className="page__head">
         <h1 className="h1">Ask a person</h1>
-        <p className="page__lede">Questions about a flavor, a device, an order or the age check. Vic’s Vapery is online only, so support happens by email and phone.</p>
+        <p className="page__lede">Questions about a flavor, a device, an order or the age check. Halfmoon Vapor is online only, so support happens by email and phone.</p>
       </header>
       <div className="contact-wrap">
         <dl className="contact" data-reveal>

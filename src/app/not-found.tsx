@@ -7,8 +7,8 @@ export default function NotFound() {
   return (
     <section className="hero hero--404" aria-labelledby="nf-title">
       <VaporSmoke
-        src="/photos/smoke-hero.webp"
-        srcSmall="/photos/smoke-hero-960.webp"
+        src="/photos/moon-hero.webp"
+        srcSmall="/photos/moon-hero-960.webp"
         alt=""
         width={2400}
         height={1350}

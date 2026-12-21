@@ -68,3 +68,11 @@ The owner liked the wipe-and-return interaction but wanted smoke instead of fogg
 
 ## Hero background: water out, backlit vapor in (Dec 2026)
 The owner felt the night-window/rain photos read as water, not as a vape shop. All window, rain and condensation imagery was removed. The hero now layers: a real smoke photograph (Tom Ek, CC BY-SA 2.0, cropped to drop the incense stick and graded to warm amber on black) as the LCP <img>; the shop's own Lost Mary, Elf Bar, HQD and SnowWolf product photos from Sanity, cut out of their light grey backgrounds and lined up with a soft floor reflection; then the live smoke canvas on top. The smoke parts over the lineup on arrival, so what it reveals is the range itself. About uses a second graded smoke photo behind the BC5000 trio, and three line drawings under the parting smoke for the shipping steps. Photo credits: public/credits.json and the About colophon.
+
+## Rebrand: Halfmoon Vapor (Dec 2026)
+Rebranded as a made-up store for the portfolio, on branch `rebrand-2026`; the original stays on `redesign-2026`.
+- Name: Halfmoon Vapor. Mark: a pale crescent (header, favicon, social card), drawn in code.
+- Light: amber from below became cold moonlight from above. The smoke shader's tint is silver with a blue-white glow, lit from the top right; the smoke photos were regraded from amber to a night-blue to silver ramp (`moon-*.webp`).
+- Palette: night sky `#0b0e14`, sill `#121722`, silver `#eceff5`, cold steam `#9ea7b8`, moonlight accent `#c9d3ff`.
+- Type: Fraunces (soft, slightly wonky, opsz 144) for display, the second hero line in italic moonlight; Instrument Sans for text and UI.
+- The footer says the brand is made up and the site asks search engines not to list it.

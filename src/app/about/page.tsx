@@ -12,7 +12,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'About',
-  description: "Vic's Vapery is an online vape shop for adults 21+: a short list of disposables and e-liquids, age checked at checkout and signed for on delivery.",
+  description: "Halfmoon Vapor is an online vape shop for adults 21+: a short list of disposables and e-liquids, age checked at checkout and signed for on delivery.",
 };
 
 export default async function About() {
@@ -45,7 +45,7 @@ export default async function About() {
     <div className="about-page">
       <section className="ab-hero" aria-labelledby="about-title">
         <div className="ab-hero__text">
-          <p className="ab-hero__kicker">About Vic’s Vapery</p>
+          <p className="ab-hero__kicker">About Halfmoon Vapor</p>
           <h1 id="about-title" className="ab-hero__title">
             <span>A vape shop</span> <span>that lives online</span>
           </h1>
@@ -58,7 +58,7 @@ export default async function About() {
           </div>
         </div>
         <figure className="ab-hero__pane">
-          <Image className="ab-hero__bg" src="/photos/smoke-plume.webp" alt="" width={1000} height={1260} sizes="(max-width: 899px) 100vw, 40vw" priority />
+          <Image className="ab-hero__bg" src="/photos/moon-plume.webp" alt="" width={1000} height={1260} sizes="(max-width: 899px) 100vw, 40vw" priority />
           <span className="ab-hero__smoke" aria-hidden="true"><span className="ab-hero__plume" /></span>
           <Image className="ab-hero__product" src="/photos/lineup-bc.webp" alt="Three Elf Bar BC5000 disposables standing in warm-lit vapor" width={700} height={728} sizes="(max-width: 899px) 60vw, 24vw" />
         </figure>

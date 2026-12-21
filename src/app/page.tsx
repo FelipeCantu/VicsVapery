@@ -25,13 +25,13 @@ export default async function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <VaporSmoke
-          src="/photos/smoke-hero.webp"
-          srcSmall="/photos/smoke-hero-960.webp"
+          src="/photos/moon-hero.webp"
+          srcSmall="/photos/moon-hero-960.webp"
           alt=""
           width={2400}
           height={1350}
           focus={[0.62, 0.45]}
-          light={[0.74, 0.86]}
+          light={[0.78, 0.16]}
           density={0.62}
           stir={{ desktop: [0.72, 0.36], phone: [0.5, 0.22] }}
           className="hero__vapor"
@@ -52,7 +52,7 @@ export default async function Home() {
         <div className="hero__content">
           <p className="hero__kicker">Online vape shop, for adults 21 and over</p>
           <h1 id="hero-title" className="hero__title">
-            <span className="hero__line">Vic’s</span> <span className="hero__line hero__line--2">Vapery</span>
+            <span className="hero__line">Halfmoon</span> <span className="hero__line hero__line--2">Vapor</span>
           </h1>
           <div className="hero__foot">
             <p className="hero__lede">
@@ -109,7 +109,7 @@ export default async function Home() {
 
       <section className="ordering" id="ordering" aria-labelledby="ordering-title">
         <div className="ordering__bg" aria-hidden="true">
-          <Image src="/photos/smoke-ribbon.webp" alt="" fill sizes="100vw" />
+          <Image src="/photos/moon-ribbon.webp" alt="" fill sizes="100vw" />
         </div>
         <div className="ordering__inner">
           <h2 id="ordering-title" className="h2" data-split="lines">How an order reaches you</h2>
@@ -137,7 +137,7 @@ export default async function Home() {
       <section className="online" aria-labelledby="online-title">
         <h2 id="online-title" className="online__title" data-split="lines">Online only. Shipped to adults {shipping.minimumAge}+.</h2>
         <div className="online__text">
-          <p data-reveal>Vic’s Vapery is a web shop and nothing else: every order is placed here, age checked here and shipped to a US address. Questions about a flavor, a puff count or an order go to a real person.</p>
+          <p data-reveal>Halfmoon Vapor is a web shop and nothing else: every order is placed here, age checked here and shipped to a US address. Questions about a flavor, a puff count or an order go to a real person.</p>
           <dl className="facts">
             <div><dt>Email</dt><dd><Fact fact={store.email} href={store.email.placeholder ? undefined : `mailto:${store.email.value}`} /></dd></div>
             <div><dt>Phone</dt><dd><Fact fact={store.phone} /></dd></div>

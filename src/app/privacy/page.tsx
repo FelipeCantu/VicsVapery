@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/PolicyPage';
 
-export const metadata: Metadata = { title: 'Privacy', description: "What Vic's Vapery collects, why, who it is shared with, and how to ask for your data." };
+export const metadata: Metadata = { title: 'Privacy', description: "What Halfmoon Vapor collects, why, who it is shared with, and how to ask for your data." };
 
 export default function Privacy() {
   return (

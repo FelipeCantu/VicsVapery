@@ -9,7 +9,7 @@ import { shipping } from '@/data/shipping';
 import { store } from '@/data/site';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Checkout', description: "Checkout at Vic's Vapery: age verification, then secure payment.", robots: { index: false } };
+export const metadata: Metadata = { title: 'Checkout', description: "Checkout at Halfmoon Vapor: age verification, then secure payment.", robots: { index: false } };
 
 export default async function CheckoutPage() {
   const products = await getProducts();

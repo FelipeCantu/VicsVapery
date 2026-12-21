@@ -50,8 +50,9 @@ export function Header() {
 
   return (
     <header ref={bar} className={`site-header${menu ? ' is-open' : ''}`}>
-      <Link href="/" className="brand" aria-label="Vic’s Vapery, home">
-        <span className="brand__name">Vic’s <b>Vapery</b></span>
+      <Link href="/" className="brand" aria-label="Halfmoon Vapor, home">
+        <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 4.2A12.5 12.5 0 1 0 27.8 21 10 10 0 0 1 21.5 4.2Z" /></svg>
+        <span className="brand__name">Halfmoon <b>Vapor</b></span>
       </Link>
       <nav className="nav" id="site-nav" aria-label="Main">
         <ul>

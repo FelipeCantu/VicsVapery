@@ -1,6 +1,6 @@
 'use client';
 // The signature: the shop wrapped in vapor. Soft plumes of smoke curl upward over a dark, warm-lit
-// vapor photograph and the product lineup, lit amber from below. The pointer (or a finger) pushes the
+// vapor photograph and the product lineup, lit by cold moonlight from above. The pointer (or a finger) pushes the
 // smoke aside to show what is behind it; the cleared pocket swirls at its rim and slowly fills back in.
 //
 // One driver: a small "density" canvas (white = smoke, black = cleared) that the shader reads every
@@ -55,7 +55,7 @@ void main(){
   float a = clamp(max(d, .3 * uDensity) * mm, 0., 1.) * .94 * uDensity;
 
   float glow = smoothstep(1.25, 0., length((uv - uLight) * vec2(ra, 1.)));
-  vec3 cool = vec3(.66, .63, .59), amber = vec3(.95, .64, .33);
+  vec3 cool = vec3(.60, .64, .72), amber = vec3(.74, .80, 1.0); // moonlight: silver smoke, a cold blue-white glow
   vec3 col = mix(cool * .45, cool * 1.05, lit) + amber * glow * (.18 + .55 * lit);
   // a brighter rim where smoke curls back over a pocket
   col += .12 * smoothstep(.2, .5, m) * smoothstep(.85, .5, m);
@@ -71,7 +71,7 @@ type Props = {
   height: number;
   /** Where the image stays anchored when cropped (0..1). */
   focus?: [number, number];
-  /** Where the amber light sits (0..1, from top left). */
+  /** Where the moonlight sits (0..1, from top left). */
   light?: [number, number];
   /** Overall smoke opacity, 0..1 (1 = thick enough to hide the photo). */
   density?: number;

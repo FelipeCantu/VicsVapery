@@ -5,7 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Motion } from '@/components/Motion';
 import { AGE_COOKIE, site, store } from '@/data/site';
-import { archivo } from './fonts';
+import { fraunces, instrument } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,12 +13,13 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: './' },
-  openGraph: { type: 'website', siteName: site.name, locale: 'en_US', images: [{ url: '/og.png', width: 1200, height: 630, alt: "Vic's Vapery, an online vape shop for adults 21+, wrapped in vapor" }] },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] },
-  robots: { index: true, follow: true },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
+  // Halfmoon Vapor is a made-up brand (a design study), so search engines are asked not to list it.
+  robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#0f1314', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#0b0e14', colorScheme: 'dark' };
 
 // Before first paint: JS + motion flags, and hide the age gate for visitors who already answered.
 const flags = `(function(){var h=document.documentElement;h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('motion');if(document.cookie.split('; ').some(function(c){return c.indexOf('${AGE_COOKIE}=1')===0}))h.classList.add('age-ok');})()`;
@@ -39,14 +40,14 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   description: site.description,
-  logo: `${site.url}/brand/vicslogo.jpg`,
+  logo: `${site.url}/apple-icon`,
   ...(store.legalEntity.placeholder ? {} : { legalName: store.legalEntity.value }),
   contactPoint,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en" className={`${fraunces.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
       </head>
