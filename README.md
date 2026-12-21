@@ -1,5 +1,5 @@
 # Saltglass Pool & Spa (design study)
 
-A made-up pool and spa service, built as a portfolio piece by Felipe Cantu Jr. It is the rebrand of an earlier pool-service site: new name, sea-glass look (Young Serif + Manrope, sand and sea-glass greens, pebble-shaped photo masks), no real business, person or phone number.
+A made-up pool and spa crew on a made-up island, Halcyon Key, built as a portfolio piece by Felipe Cantu Jr. Sea-glass look: Young Serif + Manrope, sand and sea-glass greens, pebble shapes, and a generated water texture (no stock photos). The business, the plans, the town and the phone number are invented.
 
-Plain static HTML/CSS/JS in `site/`. The stock photos are fetched at build time by `fetch-photos.sh` (credits on the About page). Pages ask search engines not to index them.
+Plain static HTML/CSS/JS in `site/`. Pages ask search engines not to index them.

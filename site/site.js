@@ -17,11 +17,11 @@
   var form = document.querySelector('.qform');
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var name = form.querySelector('#q-name'), phone = form.querySelector('#q-phone'), need = form.querySelector('#q-need');
+    var name = form.querySelector('#q-name'), phone = form.querySelector('#q-phone'), need = form.querySelector('#q-plan');
     var missing = [name, phone, need].filter(function (f) { return !f.value; });
     missing.forEach(function (f) { f.setAttribute('aria-invalid', 'true'); });
     var status = form.querySelector('.form-status');
-    if (missing.length) { status.innerHTML = '<p class="notice">Add your name, phone and the service you need.</p>'; missing[0].focus(); return; }
-    status.innerHTML = '<div class="form-done"><p><strong>Thanks, ' + name.value.replace(/[<>&"]/g, '') + '.</strong> On a real site this would reach the crew. This one is a design study, so nothing was sent.</p></div>';
+    if (missing.length) { status.innerHTML = '<p class="notice">Add your name, mobile and the plan you are leaning toward.</p>'; missing[0].focus(); return; }
+    status.innerHTML = '<div class="form-done"><p><strong>Thanks, ' + name.value.replace(/[<>&"]/g, '') + '.</strong> On a real site the crew would text you a route day. This is a design study, so nothing was sent.</p></div>';
   });
 })();
