@@ -3,7 +3,7 @@ import { CartView, type Catalog } from '@/components/cart/CartView';
 import { getProducts } from '@/lib/products';
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: 'Your bag', description: "Review the products in your bag at Vic's Vapery before checkout.", robots: { index: false } };
+export const metadata: Metadata = { title: 'Your bag', description: "Review the products in your bag at Halfmoon Vapor before checkout.", robots: { index: false } };
 
 export default async function CartPage() {
   const products = await getProducts();

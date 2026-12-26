@@ -53,7 +53,7 @@ export const authorizeNet: PaymentProvider = {
         transactionRequest: {
           transactionType: 'authOnlyTransaction',
           amount: amt(req.total),
-          order: { invoiceNumber: req.orderId.slice(0, 20), description: "Vic's Vapery order" },
+          order: { invoiceNumber: req.orderId.slice(0, 20), description: "Halfmoon Vapor order" },
           lineItems: {
             lineItem: req.lines.slice(0, 30).map((l, i) => ({
               itemId: String(i + 1),

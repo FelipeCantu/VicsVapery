@@ -1,10 +1,10 @@
-# Vic's Vapery: design notes
+# Halfmoon Vapor: design notes
 
 ## Brief
-- Subject: Vic's Vapery, a small real vape shop (disposables, e-liquids) selling to adults 21+.
+- Subject: Halfmoon Vapor, a small real vape shop (disposables, e-liquids) selling to adults 21+.
 - Audience: adult vapers who already know their brand and flavor; they want stock, flavor, price, pack size, fast.
 - Job: an online-only store (no physical shop). Sell once age verification + a high-risk payment processor are live; until then, show the full range and route questions to email/phone support.
-- Assets: logo (grey flame + condensed "Vic's Vapery"), product photos and copy in Sanity, nothing else.
+- Assets: logo (grey half moon + condensed "Halfmoon Vapor"), product photos and copy in Sanity, nothing else.
 - Constraints: FDA nicotine warning, 21+ gate, ID check at checkout, adult signature, no health claims, nothing youthful. Sizes must fit 1280x720 and 1366x768 first screens.
 
 ## Concepts
@@ -23,7 +23,7 @@ Metaphor:    vapor in night air: plumes rise and curl, a hand parts them, they d
 Signature:   VaporSmoke (WebGL2): curling, domain-warped fbm smoke lit amber from below, drifting upward over the night photo; pointer / finger pushes it aside, the pocket swirls at its rim (curl of the density gradient) and billows back in; intro = a hand stirs one spiral through it
 Emotion:     quiet, late, adult; city light seen through drifting vapor
 Motion verb: haze and clear (blur + fade to sharp; smoke parts and drifts back)
-Screenshot:  the hero: "Vic's Vapery" over amber-lit smoke with a swirled pocket showing city lights
+Screenshot:  the hero: "Halfmoon Vapor" over amber-lit smoke with a swirled pocket showing city lights
 ```
 
 ## System
@@ -58,7 +58,7 @@ The hero smoke rises and curls continuously (idle motion on the GSAP ticker, pau
 Page headings and ledes come in with a CSS blur-to-sharp "condense" animation instead of JS SplitText, so the first frame paints real text immediately (mobile LCP dropped from about 3.1 s to about 1.1 s). The animation is paused behind the age gate and skipped under reduced motion.
 
 ## Online only (decision, Dec 2026)
-Vic's Vapery has no physical shop. The vapor stays as a metaphor for looking in at the range, but copy never implies a room you can walk into: no address, no hours, no pickup. Structured data is an `OnlineStore` with a support `ContactPoint`. Returns are mail-in only.
+Halfmoon Vapor has no physical shop. The vapor stays as a metaphor for looking in at the range, but copy never implies a room you can walk into: no address, no hours, no pickup. Structured data is an `OnlineStore` with a support `ContactPoint`. Returns are mail-in only.
 
 ## About page
 Concept: "the smoke parts". The hero headline sits beside a pane of warm backlit vapor with the Elf Bar BC5000 trio standing in it; on arrival one pocket opens in the smoke (a registered CSS property animates the mask). The shipping section is the page's signature: a sticky pane of drifting vapor beside three steps (checked before you pay, packed plain, signed for at the door). One scroll-progress driver sets `--wipe`; each step pushes one soft band of smoke aside (three intersecting radial masks), revealing a line drawing for that step (an ID card with a 21+ mark and no personal data, a plain unbranded box, a parcel at a door with a signature), so the pane is clear after the last step. The vapor drifts slowly at rest. On phones the pane sticks under the header while the steps pass beneath. Without JS or under reduced motion the smoke renders already parted. Then: story (who it is for, what it carries, how ordering works), brands read from Sanity titles (disposables and e-liquids only), a CTA band on dark vapor, and the colophon.

@@ -51,8 +51,8 @@ export function Footer() {
         </div>
       </div>
       <div className="footer__base">
-        <p className="footer__word" aria-hidden="true">Vic’s Vapery</p>
-        <p className="footer__copy">© {year} Vic’s Vapery. Online store, shipping within the US to adults 21+. All product names belong to their makers.</p>
+        <p className="footer__word" aria-hidden="true">Halfmoon Vapor</p>
+        <p className="footer__copy">© {year} Halfmoon Vapor. Online store, shipping within the US to adults 21+. All product names belong to their makers.</p>
       </div>
     </footer>
   );

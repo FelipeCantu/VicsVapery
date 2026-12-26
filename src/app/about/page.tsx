@@ -12,7 +12,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'About',
-  description: "Vic's Vapery is an online vape shop for adults 21+: a short list of disposables and e-liquids, age checked at checkout and signed for on delivery.",
+  description: "Halfmoon Vapor is an online vape shop for adults 21+: a short list of disposables and e-liquids, age checked at checkout and signed for on delivery.",
 };
 
 export default async function About() {
@@ -45,7 +45,7 @@ export default async function About() {
     <div className="about-page">
       <section className="ab-hero" aria-labelledby="about-title">
         <div className="ab-hero__text">
-          <p className="ab-hero__kicker">About Vic’s Vapery</p>
+          <p className="ab-hero__kicker">About Halfmoon Vapor</p>
           <h1 id="about-title" className="ab-hero__title">
             <span>A vape shop</span> <span>that lives online</span>
           </h1>

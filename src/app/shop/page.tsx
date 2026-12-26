@@ -7,7 +7,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Shop disposables and e-liquids',
-  description: "Every product at Vic's Vapery: Elf Bar, Lost Mary, HQD and SnowWolf disposables in multi-packs, Juice Head e-liquids, and more. Adults 21+ only.",
+  description: "Every product at Halfmoon Vapor: Elf Bar, Lost Mary, HQD and SnowWolf disposables in multi-packs, Juice Head e-liquids, and more. Adults 21+ only.",
 };
 
 export default async function Shop() {

@@ -52,7 +52,7 @@ export default async function Home() {
         <div className="hero__content">
           <p className="hero__kicker">Online vape shop, for adults 21 and over</p>
           <h1 id="hero-title" className="hero__title">
-            <span className="hero__line">Vic’s</span> <span className="hero__line hero__line--2">Vapery</span>
+            <span className="hero__line">Halfmoon</span> <span className="hero__line hero__line--2">Vapor</span>
           </h1>
           <div className="hero__foot">
             <p className="hero__lede">
@@ -137,7 +137,7 @@ export default async function Home() {
       <section className="online" aria-labelledby="online-title">
         <h2 id="online-title" className="online__title" data-split="lines">Online only. Shipped to adults {shipping.minimumAge}+.</h2>
         <div className="online__text">
-          <p data-reveal>Vic’s Vapery is a web shop and nothing else: every order is placed here, age checked here and shipped to a US address. Questions about a flavor, a puff count or an order go to a real person.</p>
+          <p data-reveal>Halfmoon Vapor is a web shop and nothing else: every order is placed here, age checked here and shipped to a US address. Questions about a flavor, a puff count or an order go to a real person.</p>
           <dl className="facts">
             <div><dt>Email</dt><dd><Fact fact={store.email} href={store.email.placeholder ? undefined : `mailto:${store.email.value}`} /></dd></div>
             <div><dt>Phone</dt><dd><Fact fact={store.phone} /></dd></div>

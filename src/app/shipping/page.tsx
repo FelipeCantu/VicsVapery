@@ -5,7 +5,7 @@ import { money } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'Shipping and age verification',
-  description: "How Vic's Vapery verifies age at checkout, ships with adult signature delivery, and which states it cannot ship to.",
+  description: "How Halfmoon Vapor verifies age at checkout, ships with adult signature delivery, and which states it cannot ship to.",
 };
 
 export default function ShippingPolicy() {
