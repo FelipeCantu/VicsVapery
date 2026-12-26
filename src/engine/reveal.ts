@@ -1,0 +1,69 @@
+// Declarative motion through data attributes. Verb: "fill and settle".
+//   data-split="lines|words"   lines rise into place from behind a waterline mask (SplitText, stays accessible)
+//   data-reveal="rise|up"      block reveal ("rise" = the level fills from the bottom, then settles)
+//   data-intro                 play with the page intro instead of on scroll
+//   data-delay="0.2"           extra delay (seconds)
+// Every effect is skipped under reduced motion; CSS keeps content visible without JS.
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { ease, prefersReducedMotion } from './env';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+function splitTween(el: HTMLElement, isIntro: boolean) {
+  const type = el.dataset.split === 'words' ? 'words' : 'lines';
+  const delay = parseFloat(el.dataset.delay || '0');
+  const s = { tween: undefined as gsap.core.Tween | undefined, done: false, requested: false };
+  SplitText.create(el, {
+    type: type === 'lines' ? 'lines' : 'lines,words',
+    mask: type,
+    autoSplit: true,
+    linesClass: 'split-line',
+    onSplit(self) {
+      gsap.set(el, { visibility: 'visible' });
+      if (s.done) return;
+      const targets = type === 'lines' ? self.lines : self.words;
+      s.tween = gsap.from(targets, {
+        yPercent: 105,
+        duration: 1.1,
+        stagger: type === 'lines' ? 0.08 : 0.03,
+        ease: ease.out,
+        delay,
+        paused: isIntro && !s.requested,
+        onComplete: () => { s.done = true; },
+        scrollTrigger: isIntro ? undefined : { trigger: el, start: 'top 90%', once: true },
+      });
+      return s.tween;
+    },
+  });
+  return () => { s.requested = true; s.tween?.play(); };
+}
+
+function blockTween(el: HTMLElement, paused: boolean) {
+  const kind = el.dataset.reveal || 'rise';
+  const delay = parseFloat(el.dataset.delay || '0');
+  gsap.set(el, { visibility: 'visible' });
+  const scrollTrigger = paused ? undefined : { trigger: el, start: 'top 92%', once: true };
+  if (kind === 'rise') {
+    return gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)', y: 14 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.2, ease: ease.out, delay, paused, scrollTrigger, clearProps: 'clipPath,transform' });
+  }
+  return gsap.from(el, { y: 24, autoAlpha: 0, duration: 1, ease: ease.out, delay, paused, scrollTrigger, clearProps: 'transform' });
+}
+
+/** Wire every reveal inside `root`. Returns the intro timeline (paused) for the page entrance. */
+export function initReveals(root: ParentNode = document) {
+  const intro = gsap.timeline({ paused: true });
+  if (prefersReducedMotion()) return intro;
+  root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+    const isIntro = el.hasAttribute('data-intro');
+    const play = splitTween(el, isIntro);
+    if (isIntro) intro.add(play, 0);
+  });
+  root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    const isIntro = el.hasAttribute('data-intro');
+    const t = blockTween(el, isIntro);
+    if (isIntro) intro.add(() => { t.play(); }, 0);
+  });
+  return intro;
+}

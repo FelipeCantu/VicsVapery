@@ -1,0 +1,89 @@
+{
+  "note": "Free-license placeholder photos from Wikimedia Commons, to be replaced with photos of Saltglass Pool & Spa work. ShareAlike photos keep their license in the modified versions.",
+  "photos": [
+    {
+      "file": "/photos/pool-floor.webp",
+      "also": [
+        "/photos/pool-floor-900.webp",
+        "/photos/pool-floor-phone.webp"
+      ],
+      "subject": "Light reflections on a pool floor (hero still)",
+      "author": "Benoît Prieur",
+      "source": "https://commons.wikimedia.org/wiki/File:Reflets_de_la_lumi%C3%A8re_sur_la_surface_d%27une_piscine.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "cropped, darkened"
+    },
+    {
+      "file": "/photos/kidney-pool.webp",
+      "also": [
+        "/photos/kidney-pool-900.webp"
+      ],
+      "subject": "Backyard pool (cleaning)",
+      "author": "Vic Brincat",
+      "source": "https://commons.wikimedia.org/wiki/File:Backyardpool.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "cropped, resized"
+    },
+    {
+      "file": "/photos/palm-pool.webp",
+      "also": [
+        "/photos/palm-pool-900.webp"
+      ],
+      "subject": "Backyard pool with palms (home, service area)",
+      "author": "Kgbo",
+      "source": "https://commons.wikimedia.org/wiki/File:The_backyard_with_a_swimming_pool_of_a_house_in_Corinda,_Queensland.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "cropped, resized"
+    },
+    {
+      "file": "/photos/pool-cover.webp",
+      "also": [
+        "/photos/pool-cover-900.webp"
+      ],
+      "subject": "Pool with a solar cover reel (maintenance)",
+      "author": "SMC at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Poolcover.jpg",
+      "license": "Public domain",
+      "changes": "cropped, resized"
+    },
+    {
+      "file": "/photos/stone-spa.webp",
+      "also": [
+        "/photos/stone-spa-900.webp"
+      ],
+      "subject": "Small hot tub (spa)",
+      "author": "Kirt Edblom",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_hot_tub_(8952293354).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "cropped, resized"
+    },
+    {
+      "file": "/photos/return-jet.webp",
+      "also": [
+        "/photos/return-jet-900.webp"
+      ],
+      "subject": "Water flowing into a pool (repair)",
+      "author": "Shixart1985",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_flowing_steadily_into_a_vibrant_blue_swimming_pool_during_a_sunny_day.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "cropped, resized"
+    },
+    {
+      "file": "/photos/still-pool.webp",
+      "also": [
+        "/photos/still-pool-900.webp"
+      ],
+      "subject": "Backyard pool in a garden (about, quote)",
+      "author": "Kgbo",
+      "source": "https://commons.wikimedia.org/wiki/File:Backyard_swimming_pool_in_Queensland.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "cropped, resized"
+    }
+  ]
+}
