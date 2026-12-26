@@ -8,7 +8,7 @@
 - Job: get a call or a text. Every page has the phone number within one tap.
 - Unknowns (service area, email, hours, license, insurance, prices, years, reviews, Facebook) live in
   `src/data/site.ts` as `placeholder: true` and render as "coming soon", never invented.
-- Scale: a local service business. Real craft in type, layout, imagery, one signature moment. No loader.
+- Scale: a local service business. Real craft in type, layout, imagery, one signature moment.
 
 ## Concepts considered
 | # | Territory | Idea | Signature | Anchor | Orig | Fit | Feas | Port (low=good) |
@@ -60,7 +60,7 @@ level (clip from the bottom plus 12 px lift). Page transition: the water fills t
 bottom with a gentle wave edge, then drains down. CTA hover: the fill rises from the bottom like a level
 (water filling a button). Nav hover: a small wave underline draws in. Arrows nudge.
 
-Idle: the hero water keeps moving slowly (caustics drift) on the GSAP ticker, paused off screen, off
+Idle: the film plays and the drop breathes on the GSAP ticker, paused off screen, off
 under reduced motion. The rest of the site is still at rest by decision; hovers carry the life.
 
 ## Composition plan
@@ -93,3 +93,15 @@ QUOTE: form left, call/text card right
   Changed: the hero is the water itself with a live, touchable surface; services sit on the "deck" as a
   four-item index row, not cards; sections are seamed by the flyer's tile waterline.
 - Generic copy ("crystal clear oasis", "elevate your backyard") is banned; copy names real tasks.
+
+## One drop (home page, December 2026)
+Felipe asked for the level of the ModeSavvy opening, with an idea that belongs to a pool. The home page follows one drop of water:
+1. **Opening** (`Opening.tsx`, once per visit, `/?intro` replays it): a glass drop with the pool inside it hangs over deep
+   water while "Saltglass" writes itself across. The drop falls and its splash opens the film. Any click, key or scroll skips ahead.
+2. **Film** (`PoolFilm.tsx`): a real backyard pool from above. Ripples follow the pointer or finger, only in the water.
+3. **Wash** (`DropLayer.tsx`): scrolling shrinks the film into the "regular visit" frame while a wave climbs the screen and drains.
+4. **Drop** (`DropLayer.tsx`): one drop stays behind, travels down the page behind the text (`data-drop` marks its stops),
+   fills the four steps, and lands in the last section, which fills into a bright shallow pool.
+
+Every position comes from scroll, so it runs backwards. Reduced motion and no JavaScript get the still picture, the
+visit photo and a plain aqua last section. No custom cursor, on purpose. The older caustics hero (`PoolWater.tsx`) now serves the 404 page.

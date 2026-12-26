@@ -9,6 +9,7 @@
 // that reduced-motion and no-WebGL visitors see.
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { INTRO } from '@/engine/water';
 
 const MAX_DROPS = 10;
 
@@ -206,7 +207,7 @@ export function PoolWater({ src, srcSmall, srcPhone, className, touch, children 
     el.addEventListener('pointerdown', onDown, { passive: true });
     const onIntro = () => playIntro();
     if (document.documentElement.classList.contains('intro-played')) playIntro();
-    addEventListener('pbv:intro', onIntro);
+    addEventListener(INTRO, onIntro);
 
     return () => {
       dead = true;
@@ -216,7 +217,7 @@ export function PoolWater({ src, srcSmall, srcPhone, className, touch, children 
       io.disconnect();
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerdown', onDown);
-      removeEventListener('pbv:intro', onIntro);
+      removeEventListener(INTRO, onIntro);
       el.classList.remove('is-gl');
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };

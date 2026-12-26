@@ -166,8 +166,9 @@ export const steps = [
 
 export type Photo = { file: string; also?: string[]; subject: string; author: string; source: string; license: string; licenseUrl?: string; changes?: string };
 
-/** Mirrors public/credits.json. Free-license photos from Wikimedia Commons, used as placeholders until the owner has photos of his own work. */
+/** Mirrors public/credits.json. Free-license photos from Wikimedia Commons and a film from Pexels, used as placeholders until the owner has photos of his own work. */
 export const credits: Photo[] = [
+  { file: '/film/pool.mp4', also: ['/film/pool-m.mp4', '/film/pool.webp', '/film/pool-m.webp'], subject: 'Man swimming in a home pool, from above (home film)', author: 'African Creator', source: 'https://www.pexels.com/video/top-view-of-a-man-swimming-in-a-luxury-home-pool-15556052/', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/', changes: 'mirrored, cropped, graded, looped' },
   { file: '/photos/pool-floor.webp', also: ['/photos/pool-floor-900.webp', '/photos/pool-floor-phone.webp'], subject: 'Light reflections on a pool floor (hero still)', author: 'Benoît Prieur', source: "https://commons.wikimedia.org/wiki/File:Reflets_de_la_lumi%C3%A8re_sur_la_surface_d%27une_piscine.JPG", license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', changes: 'cropped, darkened' },
   { file: '/photos/kidney-pool.webp', also: ['/photos/kidney-pool-900.webp'], subject: 'Backyard pool (cleaning)', author: 'Vic Brincat', source: 'https://commons.wikimedia.org/wiki/File:Backyardpool.jpg', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', changes: 'cropped, resized' },
   { file: '/photos/palm-pool.webp', also: ['/photos/palm-pool-900.webp'], subject: 'Backyard pool with palms (home, service area)', author: 'Kgbo', source: 'https://commons.wikimedia.org/wiki/File:The_backyard_with_a_swimming_pool_of_a_house_in_Corinda,_Queensland.jpg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', changes: 'cropped, resized' },

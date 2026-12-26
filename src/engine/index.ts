@@ -2,13 +2,14 @@
 //   boot(setup)            once, on first load: setup → page init → intro
 //   leave() → cleanup()    before the route swaps
 //   enter()                after the new page is in the DOM: init → enter animation → intro
-// No loader and no shared GL layer on this site: the hero water runs its own canvas on the same GSAP ticker.
+// The home page's opening holds the first intro; the water layers run their own canvases on the same GSAP ticker.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScroll, resetScroll, startScroll, stopScroll } from './scroll';
 import { initReveals } from './reveal';
 import { playEnter, playLeave } from './transition';
 import { prefersReducedMotion } from './env';
+import { INTRO, OPENING_CLASS, OPENING_DONE } from './water';
 
 export { onScroll, scrollState, scrollToTarget, stopScroll, startScroll } from './scroll';
 export { setTransition } from './transition';
@@ -37,7 +38,7 @@ function runPageFn(fn: PageFn) {
 
 function fireIntro() {
   document.documentElement.classList.add('intro-played');
-  dispatchEvent(new CustomEvent('pbv:intro'));
+  dispatchEvent(new CustomEvent(INTRO));
 }
 
 export function syncFlags() {
@@ -63,6 +64,11 @@ export async function boot(setup?: () => void) {
   initScroll();
   setup?.();
   initPage();
+  // First load on the home page: the hero entrance waits for the splash (Opening.tsx).
+  if (document.documentElement.classList.contains(OPENING_CLASS)) {
+    stopScroll();
+    await new Promise((done) => addEventListener(OPENING_DONE, done, { once: true }));
+  }
   startScroll();
   intro?.play();
   fireIntro();

@@ -42,7 +42,7 @@ export function Footer() {
       </div>
       <div className="footer__base">
         <p>© 2026 {business.name}. Owner-operated by {business.owner}. Serving the 772.</p>
-        <p><Link className="link-quiet" href="/about#colophon">Photo credits</Link></p>
+        <p><Link className="link-quiet" href="/about#colophon">Photo and film credits</Link></p>
       </div>
     </footer>
   );

@@ -41,12 +41,12 @@ export default function About() {
       </section>
 
       <section className="colophon" id="colophon" aria-labelledby="colophon-title">
-        <h2 id="colophon-title" className="h3">Photo credits</h2>
-        <p>The photos on this site are free-license stand-ins from Wikimedia Commons until Marco has photos of his own work. They are not photos of his customers’ pools. The logo is a typeset placeholder.</p>
+        <h2 id="colophon-title" className="h3">Photo and film credits</h2>
+        <p>The photos and film on this site are free-license stand-ins from Wikimedia Commons and Pexels until Marco has photos of his own work. They are not photos of his customers’ pools. The logo is a typeset placeholder.</p>
         <ul role="list" className="colophon__list">
           {credits.map((c) => (
             <li key={c.file}>
-              {c.subject}: <a className="link" href={c.source} rel="noopener">photo</a> by {c.author},{' '}
+              {c.subject}: <a className="link" href={c.source} rel="noopener">{c.file.startsWith('/film') ? 'film' : 'photo'}</a> by {c.author},{' '}
               {c.licenseUrl ? <a className="link" href={c.licenseUrl} rel="noopener license">{c.license}</a> : c.license}
               {c.changes ? `, ${c.changes}` : ''}.
             </li>

@@ -20,8 +20,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#0B2540', colorScheme: 'light' };
 
-// Before first paint: JS + motion flags.
-const flags = `(function(){var h=document.documentElement;h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('motion');})()`;
+// Before first paint: JS + motion flags, and `is-opening` for the home page's first view of a visit
+// (`/?intro` replays it). The timer is a safety net: if the scripts never arrive, the page still opens.
+const flags = `(function(){var h=document.documentElement;h.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('motion');if(location.pathname!=='/'||location.hash)return;try{if(sessionStorage.getItem('sg-opened')&&!/[?&]intro/.test(location.search))return;sessionStorage.setItem('sg-opened','1')}catch(e){return}h.classList.add('is-opening');setTimeout(function(){if(!document.querySelector('.opening.is-live')){h.classList.remove('is-opening');dispatchEvent(new Event('sg:opened'))}},6000)})()`;
 
 // LocalBusiness with what the owner has confirmed: name, phone, owner and services. No address
 // (none given) and no areaServed until the service area is confirmed.

@@ -556,3 +556,77 @@ html.lenis, html.lenis body { height: auto; }
 .others__link::before { content: ''; position: absolute; z-index: -1; inset: -1.5rem 0 0; background: var(--c-deck-2); border-radius: 50% 50% 0 0 / 1.2rem 1.2rem 0 0; transform: translateY(101%); transition: transform 0.7s var(--e-out); }
 @media (hover: hover) { .others__link:hover::before { transform: translateY(0); } }
 .others__link:focus-visible::before { transform: translateY(0); }
+
+/* ---------- Home: the film, the opening and the travelling drop ---------- */
+/* Layers inside .flow: section backgrounds and photos, then the drop canvas (1), then all text (2). */
+.flow { position: relative; }
+.flow > section > *, .dive .hero__content, .dive .hero__hint, .dive .visit__text { position: relative; z-index: 2; }
+.dive .hero__hint { position: absolute; }
+.drop-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 1; pointer-events: none; }
+html:not(.motion) .drop-layer { display: none; }
+
+.dive { position: relative; margin-top: calc(var(--header-h) * -1); --arrive: 1; }
+.film { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; min-height: 34rem; overflow: hidden; background: #0a5f70; transform-origin: 0 0; will-change: transform, clip-path; }
+.film picture, .film__still, .film__video, .film__gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film__still, .film__video { object-fit: cover; }
+.film__video { opacity: 0; }
+.film.is-playing .film__video { opacity: 1; }
+.hero--film { isolation: auto; height: 100svh; min-height: 34rem; padding-top: calc(var(--header-h) + 1rem); touch-action: pan-y; }
+.hero--film .hero__title { text-shadow: 0 2px 30px rgb(3 30 45 / 0.35); }
+.film .water__scrim { background:
+  linear-gradient(180deg, rgb(3 26 40 / 0.6) 0%, rgb(3 26 40 / 0) 22%),
+  linear-gradient(90deg, rgb(3 26 40 / 0.8) 0%, rgb(3 26 40 / 0.62) 34%, rgb(3 26 40 / 0.1) 62%, rgb(3 26 40 / 0) 100%); }
+
+/* The frame the film lands in. The photo in it is what reduced motion and no-JS visitors see. */
+.dive .visit { position: relative; padding-block: clamp(5rem, 16vh, 9rem) var(--section); }
+.motion .dive .visit__media img { visibility: hidden; }
+.motion .dive .visit__media { overflow: visible; }
+.motion .dive .visit__text { opacity: var(--arrive); }
+.motion .dive .hero__content, .motion .dive .hero__hint { opacity: var(--leave, 1); }
+.motion .dive .hero__hint { transition: none; }
+@media (min-width: 901px) { .dive .visit { padding-left: var(--gutter); } .dive .visit__media { border-radius: 14px; } }
+
+/* Header over the film: clear with white type, then the usual bar once the page moves. */
+.site-header { transition: transform 0.5s var(--e-out), box-shadow 0.3s, background-color 0.35s, border-color 0.35s, color 0.35s; }
+.site-header--film:not(.is-solid, .is-open) { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+.site-header--film:not(.is-solid, .is-open) :is(.wordmark, .wordmark__script, .wordmark__wave, .nav__wave, .nav__link[aria-current='page']) { color: #fff; }
+.site-header--film:not(.is-solid, .is-open) .menu-btn { border-color: rgb(255 255 255 / 0.8); }
+.site-header--film:not(.is-solid, .is-open) :focus-visible { outline-color: var(--c-aqua); }
+
+/* Steps fill with water as the drop reaches them. */
+.steps__list::before { z-index: 0; }
+.steps__item { position: relative; }
+.steps__n { position: relative; z-index: 1; }
+.has-drop .steps__n { background: linear-gradient(var(--c-blue), var(--c-blue)) 0 100% / 100% 0% no-repeat var(--c-deck); color: var(--c-blue); box-shadow: inset 0 0 0 2px var(--c-blue); transition: background-size 0.6s var(--e-out), color 0.3s; }
+.has-drop .steps__n.is-filled { background-size: 100% 100%; color: #fff; }
+
+/* The last section is the pool the drop lands in. */
+.flow .closer { max-width: none; padding-inline: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); padding-block: clamp(6rem, 18vh, 10rem) clamp(4rem, 12vh, 7rem); min-height: 88svh; align-content: center; }
+html:not(.has-drop) .flow .closer { background: linear-gradient(#99ecec, #6bd3de); }
+.flow .closer__phone { color: #0b4a94; }
+.flow .closer__alt, .flow .closer .link { color: var(--c-ink); }
+
+/* The opening */
+.opening { position: fixed; inset: 0; z-index: calc(var(--z-curtain) + 5); display: none; overflow: hidden; background: transparent; }
+html.is-opening .opening { display: block; background: radial-gradient(circle at 50% 50%, #04405f, #021a30 75%); }
+.opening.is-live { display: block; }
+html.is-opening .opening.is-live { background: transparent; }
+html:not(.is-opening) .opening { pointer-events: none; }
+.site-header, .sticky-call { transition-property: transform, box-shadow, background-color, border-color, color, opacity; transition-duration: 0.5s; }
+html.is-opening .site-header, html.is-opening .sticky-call { opacity: 0; transition: none; }
+.opening__gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening__logo { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; color: #fff; padding-top: 7vh; }
+.opening__name { font-family: var(--f-script); font-size: clamp(5rem, min(19vw, 38vh), 18rem); line-height: 0.9; padding-inline: 0.12em; clip-path: inset(0 100% 0 0); text-shadow: 0 0.03em 0.16em rgb(2 26 48 / 0.55); }
+.opening__wave { width: clamp(14rem, 42vw, 40rem); height: auto; overflow: visible; color: #fff; margin-top: -0.5rem; }
+.opening__wave path { stroke-dasharray: 1; stroke-dashoffset: 1; visibility: hidden; }
+.opening__caps { font-family: var(--f-display); font-weight: 700; font-size: clamp(0.95rem, 1.7vw, 1.5rem); letter-spacing: 0.42em; margin-right: -0.42em; text-transform: uppercase; opacity: 0; margin-top: 0.6rem; color: #03304c; }
+
+@media (max-width: 767px) {
+  .hero--film { min-height: 36rem; padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: 6rem; }
+  .film { min-height: 36rem; }
+  .film .water__scrim { background: linear-gradient(180deg, rgb(3 26 40 / 0.82) 0%, rgb(3 26 40 / 0.66) 55%, rgb(3 26 40 / 0.12) 85%, rgb(3 26 40 / 0) 100%); }
+  .dive .visit { padding-top: 5rem; }
+  .flow .closer { min-height: 78svh; }
+}
+.hero--film .hero__hint { padding: 0.35em 0.75em; border-radius: 4px; background: rgb(3 26 40 / 0.6); color: #fff; }
+@media (max-width: 767px) { .hero--film .hero__hint { bottom: 1.5rem; } }

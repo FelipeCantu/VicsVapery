@@ -41,7 +41,7 @@ export function Header() {
   }, [menu]);
 
   return (
-    <header ref={bar} className={`site-header${menu ? ' is-open' : ''}`}>
+    <header ref={bar} className={`site-header${path === '/' ? ' site-header--film' : ''}${menu ? ' is-open' : ''}`}>
       <Link href="/" className="brand">
         <Wordmark />
       </Link>

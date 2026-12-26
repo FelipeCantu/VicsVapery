@@ -1,6 +1,20 @@
 {
-  "note": "Free-license placeholder photos from Wikimedia Commons, to be replaced with photos of Saltglass Pool & Spa work. ShareAlike photos keep their license in the modified versions.",
+  "note": "Free-license placeholder photos from Wikimedia Commons and a film from Pexels, to be replaced with photos of Saltglass Pool & Spa work. ShareAlike photos keep their license in the modified versions.",
   "photos": [
+    {
+      "file": "/film/pool.mp4",
+      "also": [
+        "/film/pool-m.mp4",
+        "/film/pool.webp",
+        "/film/pool-m.webp"
+      ],
+      "subject": "Man swimming in a home pool, from above (home film)",
+      "author": "African Creator",
+      "source": "https://www.pexels.com/video/top-view-of-a-man-swimming-in-a-luxury-home-pool-15556052/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "changes": "mirrored, cropped, graded, looped"
+    },
     {
       "file": "/photos/pool-floor.webp",
       "also": [
